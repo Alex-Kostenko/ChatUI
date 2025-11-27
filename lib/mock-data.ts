@@ -1,0 +1,200 @@
+import type { Character, Story, Chat, PricingPlan } from "./types"
+
+export const characters: Character[] = [
+  {
+    id: "1",
+    name: "Sakura",
+    avatar: "/anime-girl-pink-hair-avatar.jpg",
+    fullImage: "/anime-girl-pink-hair-full-body.jpg",
+    description: "A cheerful and energetic companion who loves adventures and making new friends.",
+    age: 22,
+    body: "Slim",
+    personality: "Cheerful, Energetic",
+    occupation: "Student",
+    interests: ["Anime", "Gaming", "Music"],
+    isOnline: true,
+  },
+  {
+    id: "2",
+    name: "Luna",
+    avatar: "/anime-girl-silver-hair-avatar.jpg",
+    fullImage: "/anime-girl-silver-hair-full-body.jpg",
+    description: "A mysterious and elegant companion with a deep love for art and literature.",
+    age: 24,
+    body: "Athletic",
+    personality: "Mysterious, Elegant",
+    occupation: "Artist",
+    interests: ["Art", "Literature", "Philosophy"],
+    isOnline: true,
+  },
+  {
+    id: "3",
+    name: "Mia",
+    avatar: "/anime-girl-blonde-hair-avatar.jpg",
+    fullImage: "/anime-girl-blonde-hair-full-body.jpg",
+    description: "A sweet and caring companion who enjoys cooking and spending quality time.",
+    age: 21,
+    body: "Curvy",
+    personality: "Sweet, Caring",
+    occupation: "Chef",
+    interests: ["Cooking", "Gardening", "Movies"],
+    isOnline: false,
+  },
+  {
+    id: "4",
+    name: "Yuki",
+    avatar: "/anime-girl-black-hair-avatar.jpg",
+    fullImage: "/anime-girl-black-hair-full-body.jpg",
+    description: "A confident and ambitious companion who loves fitness and self-improvement.",
+    age: 23,
+    body: "Fit",
+    personality: "Confident, Ambitious",
+    occupation: "Personal Trainer",
+    interests: ["Fitness", "Yoga", "Nutrition"],
+    isOnline: true,
+  },
+  {
+    id: "5",
+    name: "Aria",
+    avatar: "/anime-girl-red-hair-avatar.jpg",
+    fullImage: "/anime-girl-red-hair-full-body.jpg",
+    description: "A passionate and creative companion with a love for music and performance.",
+    age: 25,
+    body: "Slim",
+    personality: "Passionate, Creative",
+    occupation: "Musician",
+    interests: ["Music", "Dancing", "Theater"],
+    isOnline: true,
+  },
+  {
+    id: "6",
+    name: "Emma",
+    avatar: "/anime-girl-brown-hair-avatar.jpg",
+    fullImage: "/anime-girl-brown-hair-full-body.jpg",
+    description: "A smart and witty companion who enjoys technology and solving puzzles.",
+    age: 22,
+    body: "Petite",
+    personality: "Smart, Witty",
+    occupation: "Software Developer",
+    interests: ["Technology", "Puzzles", "Science"],
+    isOnline: false,
+  },
+]
+
+export const stories: Story[] = [
+  {
+    id: "1",
+    characterId: "1",
+    characterName: "Sakura",
+    characterAvatar: "/anime-girl-pink-hair-avatar.jpg",
+    videoUrl: "/anime-story-video-1.jpg",
+    viewed: false,
+  },
+  {
+    id: "2",
+    characterId: "2",
+    characterName: "Luna",
+    characterAvatar: "/anime-girl-silver-hair-avatar.jpg",
+    videoUrl: "/anime-story-video-2.jpg",
+    viewed: false,
+  },
+  {
+    id: "3",
+    characterId: "3",
+    characterName: "Mia",
+    characterAvatar: "/anime-girl-blonde-hair-avatar.jpg",
+    videoUrl: "/anime-story-video-3.jpg",
+    viewed: false,
+  },
+  {
+    id: "4",
+    characterId: "4",
+    characterName: "Yuki",
+    characterAvatar: "/anime-girl-black-hair-avatar.jpg",
+    videoUrl: "/anime-story-video-4.jpg",
+    viewed: false,
+  },
+  {
+    id: "5",
+    characterId: "5",
+    characterName: "Aria",
+    characterAvatar: "/anime-girl-red-hair-avatar.jpg",
+    videoUrl: "/placeholder.svg?height=800&width=450",
+    viewed: false,
+  },
+  {
+    id: "6",
+    characterId: "6",
+    characterName: "Emma",
+    characterAvatar: "/anime-girl-brown-hair-avatar.jpg",
+    videoUrl: "/placeholder.svg?height=800&width=450",
+    viewed: false,
+  },
+]
+
+export const sliderImages = [
+  "/placeholder.svg?height=400&width=1200",
+  "/placeholder.svg?height=400&width=1200",
+  "/placeholder.svg?height=400&width=1200",
+]
+
+export const createInitialChats = (): Chat[] => {
+  return characters.slice(0, 3).map((character) => ({
+    id: `chat-${character.id}`,
+    character,
+    messages: [
+      {
+        id: "1",
+        content: `Hi! I'm ${character.name}. Nice to meet you!`,
+        sender: "character" as const,
+        timestamp: new Date(Date.now() - 3600000),
+        type: "text" as const,
+      },
+    ],
+    lastMessage: {
+      id: "1",
+      content: `Hi! I'm ${character.name}. Nice to meet you!`,
+      sender: "character" as const,
+      timestamp: new Date(Date.now() - 3600000),
+      type: "text" as const,
+    },
+  }))
+}
+
+export const pricingPlans: PricingPlan[] = [
+  {
+    id: "yearly",
+    name: "12 months",
+    duration: "year",
+    price: 3.99,
+    originalPrice: 12.99,
+    discount: 70,
+    isBestChoice: true,
+  },
+  {
+    id: "quarterly",
+    name: "3 months",
+    duration: "quarter",
+    price: 7.99,
+    originalPrice: 12.99,
+    discount: 40,
+  },
+  {
+    id: "monthly",
+    name: "1 month",
+    duration: "month",
+    price: 12.99,
+    originalPrice: 12.99,
+    discount: 0,
+  },
+]
+
+export const premiumBenefits = [
+  "Create your own AI Girlfriend(s)",
+  "Unlimited text messages",
+  "Get 100 FREE tokens / month",
+  "Remove image blur",
+  "Generate images",
+  "Make AI phone calls",
+  "Fast response time",
+]
